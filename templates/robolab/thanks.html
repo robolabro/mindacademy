@@ -1,7 +1,11 @@
-{% extends 'robolab/base.html' %}
+{% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Am primit cererea ta | Robolab{% endblock %}
 {% block content %}
-<section class="head tall"><div class="wrap"><h1>Mulțumim, am primit cererea ta</h1>
+<section class="band t-{{ theme }}"><div class="wrap band-in">
+<div class="head"><h1>Mulțumim, am primit cererea ta</h1>
 <p>Te contactăm în curând. Dacă e urgent, sună-ne la <a href="tel:{{ phone_href }}">{{ phone }}</a>.</p>
-<p><a class="btn btn-line" href="{% url 'courses' %}">Vezi cursurile</a></p></div></section>
+<p><a class="btn btn-line" href="{% url 'courses' %}">Vezi cursurile</a></p></div>
+<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
+</div></section>
 {% endblock %}
+{% block cta %}{% endblock %}

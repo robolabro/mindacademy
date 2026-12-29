@@ -10,10 +10,10 @@
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:title" content="Robolab">
   <meta property="og:image" content="https://www.robolab.ro{% static 'robolab/img/logo.png' %}">
-  <meta name="theme-color" content="#482080">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="{% static 'robolab/img/favicon.ico' %}">
   <link rel="preload" href="{% static 'robolab/sora-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=1">
+  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=2">
 </head>
 <body{% if tracking %} data-gtm="{{ gtm_id }}" data-pixel="{{ pixel_id }}"{% endif %}{% if lead_kind %} data-lead="{{ lead_kind }}"{% endif %}>
 <a class="skip" href="#continut">Sari la conținut</a>
@@ -22,7 +22,10 @@
     <a href="{% url 'home' %}" class="logo"><img src="{% static 'robolab/img/logo.png' %}" alt="Robolab, prima pagină" width="64" height="64"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meniu">Meniu</button>
     <nav id="meniu" aria-label="Meniu principal">
-      <a href="{% url 'courses' %}">Cursuri</a>
+      <details class="drop"><summary>Cursuri</summary>
+        <div><a href="{% url 'courses' %}">Toate cursurile</a>
+        {% for c in categories %}<a href="{% url 'course' c.slug %}">{{ c.name }}</a>{% endfor %}</div>
+      </details>
       <a href="{% url 'price' %}">Preț</a>
       <a href="{% url 'locations' %}">Locații</a>
       <a href="{% url 'about' %}">Despre noi</a>
@@ -31,7 +34,13 @@
     </nav>
   </div>
 </header>
-<main id="continut">{% block content %}{% endblock %}</main>
+<main id="continut">{% block content %}{% endblock %}
+{% block cta %}<section class="band {% if theme == 'start' %}t-bike{% else %}t-start{% endif %} cta"><div class="wrap band-in">
+  <img class="ill" src="{% if theme == 'start' %}{% static 'robolab/ill/bike.svg' %}{% else %}{% static 'robolab/ill/start.svg' %}{% endif %}" alt="" width="805" height="479" loading="lazy">
+  <div><h2>Fă primul pas în programare</h2>
+  <p>Copiii evoluează pas cu pas, prin antrenarea gândirii logice, a creativității și a perseverenței.</p>
+  <a class="btn btn-line" href="{% url 'demo' %}">Programează o lecție demo</a></div>
+</div></section>{% endblock %}</main>
 <footer>
   <div class="wrap foot">
     <div>
@@ -60,6 +69,6 @@
   <div><button type="button" class="btn btn-line" data-consent="no">Refuz</button><button type="button" class="btn btn-line" data-consent="yes">Accept</button></div>
 </div>
 {% endif %}
-<script src="{% static 'robolab/robolab.js' %}?v=1" defer></script>
+<script src="{% static 'robolab/robolab.js' %}?v=2" defer></script>
 </body>
 </html>

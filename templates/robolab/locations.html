@@ -1,7 +1,10 @@
-{% extends 'robolab/base.html' %}
+{% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Locații: București, Ploiești și online | Robolab{% endblock %}
 {% block content %}
-<section class="head"><div class="wrap"><h1>Unde ne vedem</h1><p>În centrele noastre din București și Ploiești sau online, pentru copiii care preferă să participe de acasă.</p></div></section>
+<section class="band t-{{ theme }}"><div class="wrap band-in">
+<div class="head"><h1>Unde ne vedem</h1><p>În centrele noastre din București și Ploiești sau online, pentru copiii care preferă să participe de acasă.</p></div>
+<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
+</div></section>
 <div class="wrap sec"><dl class="sheet places">
 {% for l in locations %}<div><dt>{{ l.name }}</dt><dd>{% if l.address %}{{ l.address }}<br><a href="https://www.google.com/maps/search/?api=1&amp;query={{ l.address|add:', '|add:l.name|urlencode }}" rel="noopener">Deschide în Google Maps</a>{% else %}Live, interactiv, de acasă{% endif %}</dd></div>{% endfor %}
 </dl></div>

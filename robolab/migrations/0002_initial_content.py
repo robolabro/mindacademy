@@ -29,7 +29,7 @@ PRIMII_PASI = {
         "Să creeze artă digitală\n"
         "Să folosească în siguranță fișiere și documente în cloud"
     ),
-    'image': 'robolab/img/thumbs-03.jpg', 'order': 1,
+    'theme': 'start', 'prerequisites': 'Nu sunt', 'image': 'robolab/img/thumbs-03.jpg', 'order': 1,
 }
 MINECRAFT = {
     'title': 'Programare Minecraft Modding în Java',
@@ -46,7 +46,7 @@ MINECRAFT = {
         "Să folosească sintaxa Java pentru a scrie metode, condiționale și bucle\n"
         "Să creeze propriile mod-uri în Minecraft Java"
     ),
-    'image': 'robolab/img/minecraft_java_thumbs.png', 'order': 2,
+    'theme': 'java', 'image': 'robolab/img/minecraft_java_thumbs.png', 'order': 2,
 }
 
 
@@ -55,13 +55,23 @@ def load(apps, schema_editor):
         return apps.get_model('robolab', name).objects.using(schema_editor.connection.alias)
 
     ages = {lo: model('AgeGroup').create(min_age=lo, max_age=hi) for lo, hi in ((7, 10), (10, 12), (12, 14))}
-    cats = {slug: model('Category').create(name=name, slug=slug, order=i) for i, (name, slug) in enumerate(
-        [('Game Dev', 'game-dev'), ('Coding', 'coding'), ('Makeri', 'makeri'), ('Creator', 'creator')])}
+    cats = {slug: model('Category').create(
+        name=name, slug=slug, order=i, theme=theme, description=description)
+        for i, (name, slug, theme, description) in enumerate([
+            ('Game Dev', 'game-dev', 'gamedev',
+             'Copiii își codează propriile jocuri video și colaborează pentru a crea lumi noi.'),
+            ('Coding', 'coding', 'coding',
+             'Copiii parcurg traseul de la programarea prin blocuri vizuale la programarea text.'),
+            ('Makeri', 'makeri', 'cursuri', ''),
+            ('Creator', 'creator', 'creator',
+             'Copiii produc conținut video, design 3D sau muzică digitală.'),
+        ])}
     buc = model('Location').create(name='București', address='Str. Mitropolit Varlaam 127, Sector 1', order=1)
     plo = model('Location').create(name='Ploiești', address='Str. Democrației 27', order=2)
     onl = model('Location').create(name='Online', kind='online', order=3)
-    reqs = {n: model('TechRequirement').create(name=n) for n in (
-        'Laptop sau PC', 'Tabletă', 'Cameră web', 'Internet', 'Microfon', 'Acces la browser', 'Descărcare software')}
+    reqs = {n: model('TechRequirement').create(name=n, icon=icon) for n, icon in (
+        ('Laptop sau PC', 'laptop'), ('Tabletă', ''), ('Cameră web', 'webcam'), ('Internet', 'wifi'),
+        ('Microfon', 'casti'), ('Acces la browser', ''), ('Descărcare software', ''))}
 
     # Aceleași intervale demo ca pe site-ul vechi.
     for place, slots in ((buc, ((4, 18, 0), (6, 10, 0), (7, 11, 30))),

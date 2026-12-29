@@ -1,7 +1,11 @@
-{% extends 'robolab/base.html' %}
+{% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Contact | Robolab{% endblock %}
 {% block content %}
-<section class="head"><div class="wrap"><h1>Contact</h1>
-<p>Sună la <a href="tel:{{ phone_href }}">{{ phone }}</a>, scrie la <a href="mailto:{{ email }}">{{ email }}</a> sau lasă-ne un mesaj aici.</p></div></section>
+<section class="band t-{{ theme }}"><div class="wrap band-in">
+<div class="head"><h1>Contact</h1>
+<p>Sună la <a href="tel:{{ phone_href }}">{{ phone }}</a>, scrie la <a href="mailto:{{ email }}">{{ email }}</a> sau lasă-ne un mesaj aici.</p></div>
+<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
+</div></section>
 <div class="wrap sec">{% include 'robolab/_form.html' with submit='Trimite mesajul' %}</div>
 {% endblock %}
+{% block cta %}{% endblock %}

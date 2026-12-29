@@ -1,12 +1,15 @@
-{% extends 'robolab/base.html' %}
+{% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Preț unic: 350 lei pe lună | Robolab{% endblock %}
 {% block content %}
-<section class="head"><div class="wrap"><h1>350 lei pe lună, la orice curs</h1>
+<section class="band t-{{ theme }}"><div class="wrap band-in">
+<div class="head"><h1>350 lei pe lună, la orice curs</h1>
 <p>Înseamnă 87,5 lei pe lecție, cu o lecție pe săptămână. Un curs are 32 de lecții, în 4 module de câte 8.</p>
-<p><a class="btn btn-pink" href="{% url 'demo' %}">Programează o lecție demo</a></p></div></section>
+<p><a class="btn btn-pink" href="{% url 'demo' %}">Programează o lecție demo</a></p></div>
+<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
+</div></section>
 <div class="wrap sec founders"><h2>Cum alegi cursul</h2><div>
 <p>Ia în considerare vârsta și dacă a mai făcut cursuri de programare, dar în primul rând gândește-te dacă îi place ceva în mod special, cum ar fi să se joace Minecraft sau Roblox.</p>
 <p>Dacă nu ești sigur de unde să începeți, <a href="{% url 'contact' %}">scrie-ne</a>.</p></div></div>
-<section class="sec sky"><div class="wrap founders"><h2>Afterschool sau școală privată?</h2><div>
+<section class="sec grey"><div class="wrap founders"><h2>Afterschool sau școală privată?</h2><div>
 <p>Putem face o ofertă personalizată. Vorbește direct cu Cristian Tomescu, Managing Partner: <a href="tel:{{ phone_href }}">{{ phone }}</a>, <a href="mailto:{{ email }}">{{ email }}</a>.</p></div></div></section>
 {% endblock %}

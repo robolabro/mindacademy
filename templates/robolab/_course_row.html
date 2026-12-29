@@ -1,8 +1,10 @@
 {% load static %}<article class="course">
-  {% if c.image %}<img src="{% if '://' in c.image %}{{ c.image }}{% else %}{% static c.image %}{% endif %}" alt="" width="320" height="330" loading="lazy">{% endif %}
+  <div class="pic">{% if c.image %}<img src="{% if '://' in c.image %}{{ c.image }}{% else %}{% static c.image %}{% endif %}" alt="" width="320" height="330" loading="lazy">{% endif %}
+  {% if c.level %}<span class="ribbon">{{ c.level }}</span>{% endif %}</div>
   <div>
-    <p class="ages">{% for a in c.age_groups %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
     <h3><a href="{{ c.get_absolute_url }}">{{ c.title }}</a></h3>
     <p>{{ c.short_description }}</p>
+    <dl><div><dt>Vârstă</dt><dd>{% for a in c.age_groups %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
+    {% if c.category %}<div><dt>Categorie</dt><dd>{{ c.category }}</dd></div>{% endif %}</dl>
   </div>
 </article>

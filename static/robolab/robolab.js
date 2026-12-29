@@ -4,6 +4,10 @@
     menuBtn.setAttribute('aria-expanded', String(menu.classList.toggle('open')));
   });
 
+  var drop = document.querySelector('.drop');
+  document.addEventListener('click', function (e) { if (!drop.contains(e.target)) drop.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') drop.open = false; });
+
   // Intervalele demo depind de locație: textul opțiunii se termină cu numele ei.
   var place = document.getElementById('id_location'), slot = document.getElementById('id_slot');
   if (place && slot) {

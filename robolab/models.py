@@ -2,6 +2,16 @@ from django.db import models
 from django.urls import reverse
 
 
+class Theme(models.TextChoices):
+    """Ilustrația și culoarea benzii de sus: static/robolab/ill/<valoare>.svg + .t-<valoare> în CSS."""
+    CODING = 'coding', 'Băiat la calculator (roz)'
+    GAMEDEV = 'gamedev', 'Echipă la laptop (verde)'
+    CREATOR = 'creator', 'Copii care desenează (galben)'
+    JAVA = 'java', 'Fata cu stele (albastru)'
+    START = 'start', 'Primul pas, cu cățelul (turcoaz)'
+    CURSURI = 'cursuri', 'Plantarea copacului (mov)'
+
+
 class AgeGroup(models.Model):
     min_age = models.PositiveSmallIntegerField("Vârstă minimă")
     max_age = models.PositiveSmallIntegerField("Vârstă maximă")
@@ -23,6 +33,7 @@ class Category(models.Model):
     name = models.CharField("Nume", max_length=60)
     slug = models.SlugField(unique=True, help_text="Adresa: /cursuri/<slug>. Diferit de slug-urile cursurilor.")
     description = models.CharField("Descriere", max_length=250, blank=True)
+    theme = models.CharField("Ilustrație", max_length=10, choices=Theme.choices, default=Theme.CURSURI)
     order = models.PositiveSmallIntegerField("Ordine", default=0)
 
     class Meta:
@@ -56,7 +67,14 @@ class Location(models.Model):
 
 
 class TechRequirement(models.Model):
+    class Icon(models.TextChoices):
+        LAPTOP = 'laptop', 'Calculator'
+        WIFI = 'wifi', 'Internet'
+        WEBCAM = 'webcam', 'Cameră web'
+        HEADSET = 'casti', 'Căști cu microfon'
+
     name = models.CharField("Nume", max_length=60, unique=True)
+    icon = models.CharField("Iconiță", max_length=10, choices=Icon.choices, blank=True)
 
     class Meta:
         verbose_name = "Cerință tehnică"
@@ -91,8 +109,10 @@ class Course(models.Model):
     prerequisites = models.CharField("Cunoștințe necesare", max_length=250, blank=True,
                                      help_text="Gol = nu apare pe site.")
     language = models.CharField("Limba de predare", max_length=2, choices=Language.choices, default=Language.RO)
+    theme = models.CharField("Ilustrație", max_length=10, choices=Theme.choices, default=Theme.CODING,
+                             help_text="Banda de sus din pagina cursului.")
     image = models.CharField(
-        "Imagine", max_length=300, blank=True,
+        "Imagine în listă", max_length=300, blank=True,
         help_text="Link complet (https://…) sau un fișier din static/, ex. robolab/img/thumbs-03.jpg")
     next_course = models.ForeignKey('self', on_delete=models.SET_NULL, null=True, blank=True,
                                     verbose_name="Următorul curs recomandat")
@@ -119,6 +139,15 @@ class Course(models.Model):
     @property
     def active_editions(self):
         return [e for e in self.editions.all() if e.is_active]
+
+    @property
+    def level(self):
+        """Nivelurile edițiilor active, ex. „Începători, Intermediari”."""
+        return ', '.join(dict.fromkeys(e.get_level_display() for e in self.active_editions if e.level))
+
+    @property
+    def requirements(self):
+        return list({r.pk: r for e in self.active_editions for r in e.requirements.all()}.values())
 
     @property
     def age_groups(self):

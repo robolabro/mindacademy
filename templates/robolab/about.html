@@ -1,8 +1,11 @@
-{% extends 'robolab/base.html' %}
+{% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Despre noi | Robolab{% endblock %}
 {% block content %}
-<section class="head"><div class="wrap"><h1>Tehnologia, prietenoasă cu copiii noștri</h1>
-<p>Prin cursuri de programare adaptate vârstei lor, copiii învață tehnici utile prin care își transformă pasiunile în abilități.</p></div></section>
+<section class="band t-{{ theme }}"><div class="wrap band-in">
+<div class="head"><h1>Tehnologia, prietenoasă cu copiii noștri</h1>
+<p>Prin cursuri de programare adaptate vârstei lor, copiii învață tehnici utile prin care își transformă pasiunile în abilități.</p></div>
+<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
+</div></section>
 <div class="wrap sec prose">
 <h2>Cine suntem</h2>
 <p>Noi suntem Cristi și Anca, părinții lui Vlad și ai Anei, pasionați de tehnologie. Înțelegem atât avantajele, cât și dezavantajele pe care tehnologia le aduce în viața noastră și a copiilor noștri. Am construit Robolab din dorința de a schimba relația pe care copiii o au cu tehnologia, fără a-i diminua importanța în viitorul lor.</p>

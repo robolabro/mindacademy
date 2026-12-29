@@ -1,9 +1,12 @@
-{% extends 'robolab/base.html' %}
+{% extends 'robolab/base.html' %}{% load static %}
 {% block title %}{% if category %}{{ category.name }}: cursuri pentru copii{% else %}Cursuri de programare pentru copii{% endif %} | Robolab{% endblock %}
 {% block content %}
-<section class="head"><div class="wrap">
+<section class="band t-{{ theme }}"><div class="wrap band-in">
+<div class="head">
   <h1>{% if category %}{{ category.name }}{% else %}Alege cursul potrivit pentru copilul tău{% endif %}</h1>
   <p>{% if category.description %}{{ category.description }}{% else %}Fiecare copil este un creator. Dezvoltăm abilitățile treptat, de la blocuri vizuale la programare text.{% endif %}</p>
+</div>
+<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
 </div></section>
 <section class="wrap sec">
   <nav class="tabs" aria-label="Filtrează după vârstă">
