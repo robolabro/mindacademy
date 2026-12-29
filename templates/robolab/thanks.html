@@ -1,0 +1,7 @@
+{% extends 'robolab/base.html' %}
+{% block title %}Am primit cererea ta | Robolab{% endblock %}
+{% block content %}
+<section class="head tall"><div class="wrap"><h1>Mulțumim, am primit cererea ta</h1>
+<p>Te contactăm în curând. Dacă e urgent, sună-ne la <a href="tel:{{ phone_href }}">{{ phone }}</a>.</p>
+<p><a class="btn btn-line" href="{% url 'courses' %}">Vezi cursurile</a></p></div></section>
+{% endblock %}

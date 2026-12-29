@@ -1,0 +1,64 @@
+{% extends 'robolab/base.html' %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>Cursuri prietenoase de programare pentru copii</h1>
+      <p>Lecții live, interactive, care dezvoltă gândirea logică și creativitatea copiilor de 7-14 ani. În București, Ploiești și online.</p>
+      <a class="btn btn-pink" href="{% url 'demo' %}">Programează o lecție demo</a>
+    </div>
+    <div class="program">
+      <fieldset class="blk blk-sun">
+        <legend>Copilul meu are</legend>
+        <span aria-hidden="true">Copilul meu are</span>
+        {% for code, c in stages %}<label><input type="radio" name="varsta" value="{{ code }}"{% if forloop.first %} checked{% endif %}><span>{{ code }}</span></label>{% endfor %}
+        <span aria-hidden="true">ani</span>
+      </fieldset>
+      {% for code, c in stages %}
+      <div class="stage" data-age="{{ code }}">
+        {% if code == '7-10' %}
+        <div class="blk blk-pink loop"><span><svg viewBox="0 0 24 24" role="img" aria-label="repetă"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg> <b>4</b></span><div class="inner"><span class="blk blk-sky"><svg viewBox="0 0 24 24" role="img" aria-label="mergi înainte"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><span class="blk blk-sky"><svg viewBox="0 0 24 24" role="img" aria-label="sari"><path d="M12 20V5M6 11l6-6 6 6"/></svg></span></div></div>
+        <p class="note"><strong>Blocuri cu simboluri,</strong> ca piesele de Lego. Primele povești, animații și jocuri, chiar înainte să citească fluent.</p>
+        {% elif code == '10-12' %}
+        <div class="blk blk-pink loop"><span>repetă de <b>4</b> ori</span><div class="inner"><span class="blk blk-sky">mergi înainte</span><span class="blk blk-sky">sari</span></div></div>
+        <p class="note"><strong>Același program, blocuri cu text.</strong> Copilul citește instrucțiuni și începe să gândească în cod.</p>
+        {% else %}
+        <pre class="code"><code><i>for</i> (<i>int</i> pas = 0; pas &lt; <b>4</b>; pas++) {
+    robot.mergiInainte();
+    robot.sari();
+}</code></pre>
+        <p class="note"><strong>Același program, scris în Java.</strong> Linii de cod adevărat, în jocuri pe care le știe deja.</p>
+        {% endif %}
+        {% if c %}<a class="blk blk-white go" href="{{ c.get_absolute_url }}">Vezi cursul: {{ c.title }}</a>
+        {% else %}<a class="blk blk-white go" href="{% url 'demo' %}">Cere o recomandare la lecția demo</a>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <h2>Cursurile noastre</h2>
+  <div class="course-list">{% for c in courses %}{% include 'robolab/_course_row.html' %}{% empty %}<p>Pregătim grupele noi. <a href="{% url 'contact' %}">Scrie-ne</a> și te anunțăm.</p>{% endfor %}</div>
+</section>
+
+<section class="sec sky">
+  <div class="wrap facts">
+    <h2>Un an de curs, pe scurt</h2>
+    <dl>
+      <div><dt>Lecții</dt><dd>32, în 4 module de câte 8</dd></div>
+      <div><dt>Ritm</dt><dd>o lecție pe săptămână</dd></div>
+      <div><dt>Grupă</dt><dd>8 copii</dd></div>
+      <div><dt>Preț</dt><dd>350 lei pe lună, <a href="{% url 'price' %}">același la orice curs</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap sec founders">
+  <h2>Făcut de doi părinți</h2>
+  <div>
+    <p>Suntem Cristi și Anca. Am construit Robolab din dorința de a schimba relația pe care copiii o au cu tehnologia, fără a-i diminua importanța în viitorul lor.</p>
+    <p><a href="{% url 'about' %}">Citește povestea noastră</a></p>
+  </div>
+</section>
+{% endblock %}

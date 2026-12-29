@@ -1,0 +1,7 @@
+{% extends 'robolab/base.html' %}
+{% block title %}Contact | Robolab{% endblock %}
+{% block content %}
+<section class="head"><div class="wrap"><h1>Contact</h1>
+<p>Sună la <a href="tel:{{ phone_href }}">{{ phone }}</a>, scrie la <a href="mailto:{{ email }}">{{ email }}</a> sau lasă-ne un mesaj aici.</p></div></section>
+<div class="wrap sec">{% include 'robolab/_form.html' with submit='Trimite mesajul' %}</div>
+{% endblock %}

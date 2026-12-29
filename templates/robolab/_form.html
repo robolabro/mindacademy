@@ -1,0 +1,15 @@
+<form method="post" class="form" novalidate>
+  {% csrf_token %}
+  {% if form.errors %}<p class="form-error" role="alert">Mai sunt câmpuri de corectat. Le-am marcat mai jos.</p>{% endif %}
+  {% for f in form.visible_fields %}
+    {% if f.name == 'website' %}<div class="hp" aria-hidden="true"><label for="{{ f.id_for_label }}">Nu completa</label>{{ f }}</div>
+    {% elif f.name == 'marketing_agreement' %}<label class="check">{{ f }}<span>Vreau să primesc și noutăți despre cursuri și ateliere (opțional)</span></label>
+    {% else %}<div class="field{% if f.name == 'message' or f.name == 'address' or f.name == 'course' %} wide{% endif %}">
+      <label for="{{ f.id_for_label }}">{{ f.label }}{% if not f.field.required and f.name != 'course' %} <small>(opțional)</small>{% endif %}</label>
+      {{ f }}
+      {% if f.errors %}<p class="err" id="err_{{ f.name }}">{{ f.errors.0 }}</p>{% endif %}
+    </div>{% endif %}
+  {% endfor %}
+  <div class="wide"><button class="btn btn-pink" type="submit">{{ submit }}</button>
+  <p class="small">Folosim datele din formular ca să te contactăm despre această cerere.</p></div>
+</form>

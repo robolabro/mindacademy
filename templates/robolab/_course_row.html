@@ -1,0 +1,8 @@
+{% load static %}<article class="course">
+  {% if c.image %}<img src="{% if '://' in c.image %}{{ c.image }}{% else %}{% static c.image %}{% endif %}" alt="" width="320" height="330" loading="lazy">{% endif %}
+  <div>
+    <p class="ages">{% for a in c.age_groups %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <h3><a href="{{ c.get_absolute_url }}">{{ c.title }}</a></h3>
+    <p>{{ c.short_description }}</p>
+  </div>
+</article>

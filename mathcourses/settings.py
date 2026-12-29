@@ -25,6 +25,23 @@ DEBUG = config('DEBUG', default=True, cast=bool)
 
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1', cast=Csv())
 
+# ==================== ROBOLAB.RO ====================
+# Al doilea site, servit de aceeași aplicație în funcție de domeniu
+# (robolab/middleware.py). Pentru test local: http://robolab.localhost:8000
+ROBOLAB_CANONICAL_HOST = 'www.robolab.ro'
+ROBOLAB_LIVE_HOSTS = ['robolab.ro', 'www.robolab.ro']
+ROBOLAB_PREVIEW_HOSTS = config(
+    'ROBOLAB_PREVIEW_HOSTS', default='nou.robolab.ro,robolab.localhost', cast=Csv())
+ROBOLAB_HOSTS = ROBOLAB_LIVE_HOSTS + ROBOLAB_PREVIEW_HOSTS
+ALLOWED_HOSTS += ROBOLAB_HOSTS
+
+ROBOLAB_SENDGRID_API_KEY = config('ROBOLAB_SENDGRID_API_KEY', default='')
+ROBOLAB_FROM_EMAIL = config('ROBOLAB_FROM_EMAIL', default='robo@robolab.ro')
+ROBOLAB_NOTIFY_EMAIL = config('ROBOLAB_NOTIFY_EMAIL', default='robo@robolab.ro')
+ROBOLAB_BOOKING_URL = config('ROBOLAB_BOOKING_URL', default='')  # Calendly, opțional
+ROBOLAB_GTM_ID = 'GTM-KLMWD65'
+ROBOLAB_PIXEL_ID = '1620677518082626'
+
 # Application definition
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -41,11 +58,13 @@ INSTALLED_APPS = [
     'teacher_platform',  # Platforma profesori
     'student_platform',  # Platforma elevi/părinți
     'soroban',  # Simulator Soroban
+    'robolab',  # Site-ul robolab.ro (alt domeniu, aceeași aplicație)
 ]
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # WhiteNoise for static files in production
+    'robolab.middleware.RobolabHostMiddleware',  # înainte de CommonMiddleware (alege URL-urile)
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -228,7 +247,7 @@ CSRF_TRUSTED_ORIGINS = config(
     'CSRF_TRUSTED_ORIGINS',
     default='http://127.0.0.1:8000,http://localhost:8000',
     cast=Csv()
-)
+) + [f'https://{host}' for host in ROBOLAB_HOSTS]
 
 # Security settings for production
 if not DEBUG:

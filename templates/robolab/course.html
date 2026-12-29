@@ -1,0 +1,36 @@
+{% extends 'robolab/base.html' %}{% load static %}
+{% block title %}{{ course.title }} | Robolab{% endblock %}
+{% block description %}{{ course.short_description }}{% endblock %}
+{% block content %}
+<section class="head"><div class="wrap">
+  <p class="ages">{% for a in course.age_groups %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+  <h1>{{ course.title }}</h1>
+  <p>{{ course.short_description }}</p>
+  <p class="actions"><a class="btn btn-pink" href="{% url 'demo' %}?curs={{ course.slug }}">Programează o lecție demo</a> <a class="btn btn-line" href="{% url 'enroll' course.slug %}">Înscrie-te la curs</a></p>
+</div></section>
+<div class="wrap sec detail">
+  <div class="prose">
+    <h2>Despre curs</h2>
+    {{ course.description|linebreaks }}
+    {% if course.outcome_list %}<h2>La final, copilul va putea</h2>
+    <ul class="outcomes">{% for o in course.outcome_list %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+    {% if next_course %}<h2>Ce urmează după</h2><p><a href="{{ next_course.get_absolute_url }}">{{ next_course.title }}</a></p>{% endif %}
+  </div>
+  <aside>
+    {% for e in course.active_editions %}
+    <dl class="sheet">
+      <div><dt>Vârstă</dt><dd>{% for a in e.ages.all %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
+      {% if e.level %}<div><dt>Nivel</dt><dd>{{ e.get_level_display }}</dd></div>{% endif %}
+      <div><dt>Copii în grupă</dt><dd>{{ e.seats }}</dd></div>
+      <div><dt>Limba</dt><dd>{{ course.get_language_display }}</dd></div>
+      <div><dt>Unde</dt><dd>{% for l in e.locations.all %}{{ l }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
+      {% if e.sessions.all %}<div><dt>Când</dt><dd>{{ e.sessions.all|join:", " }}</dd></div>{% endif %}
+      {% if course.prerequisites %}<div><dt>Trebuie să știe</dt><dd>{{ course.prerequisites }}</dd></div>{% endif %}
+      {% if e.requirements.all %}<div><dt>Ai nevoie de</dt><dd>{{ e.requirements.all|join:", " }}</dd></div>{% endif %}
+      {% if e.example_list %}<div><dt>Proiecte</dt><dd>{% for u in e.example_list %}<a href="{{ u }}" rel="noopener">Exemplul {{ forloop.counter }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      <div><dt>Preț</dt><dd>350 lei pe lună</dd></div>
+    </dl>
+    {% endfor %}
+  </aside>
+</div>
+{% endblock %}

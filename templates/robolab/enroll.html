@@ -1,0 +1,9 @@
+{% extends 'robolab/base.html' %}
+{% block title %}Înscriere: {{ course.title }} | Robolab{% endblock %}
+{% block content %}
+<section class="head"><div class="wrap"><h1>Înscriere la curs</h1><p>{{ course.title }}</p></div></section>
+<div class="wrap sec">
+  <p class="lead">Nu ești sigur încă? <a href="{% url 'demo' %}?curs={{ course.slug }}">Programează întâi o lecție demo</a>, formularul e mai scurt.</p>
+  {% include 'robolab/_form.html' with submit='Trimite înscrierea' %}
+</div>
+{% endblock %}
