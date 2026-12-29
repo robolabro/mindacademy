@@ -131,7 +131,8 @@ footer a,.link{color:#fff}footer a:hover{color:var(--sun)}
   .form,.foot{grid-template-columns:1fr}
   .course{grid-template-columns:6.5rem 1fr;gap:1.1rem}
   .blk{padding-inline:.95rem}
-  fieldset.blk{gap:.35rem;font-size:.9rem;padding-inline:.75rem}fieldset label span{padding:.6rem .6rem}
+  .loop{padding-right:0}
+  fieldset.blk{gap:.25rem;font-size:.84rem;letter-spacing:-.01em;padding-inline:.65rem}fieldset label span{padding:.65rem .5rem}
   .code{font-size:.8rem;padding:1rem}
   .cookies{flex-direction:column;align-items:stretch}.cookies .btn{flex:1}
 }
