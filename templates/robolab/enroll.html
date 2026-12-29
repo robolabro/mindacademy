@@ -1,10 +1,10 @@
 {% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Înscriere: {{ course.title }} | Robolab{% endblock %}
 {% block content %}
-<section class="band t-{{ theme }}"><div class="wrap band-in">
-<div class="head"><h1>Înscriere la curs</h1><p>{{ course.title }}</p></div>
-<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
-</div></section>
+<section class="wrap intro">
+<div><h1>Înscriere la curs</h1><p>{{ course.name }}</p></div>
+<img src="{% static 'robolab/ill/'|add:picture|add:'.svg' %}" alt="" width="480" height="480">
+</section>
 <div class="wrap sec">
   <p class="lead">Nu ești sigur încă? <a href="{% url 'demo' %}?curs={{ course.slug }}">Programează întâi o lecție demo</a>, formularul e mai scurt.</p>
   {% include 'robolab/_form.html' with submit='Trimite înscrierea' %}

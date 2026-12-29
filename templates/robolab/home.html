@@ -1,19 +1,21 @@
 {% extends 'robolab/base.html' %}{% load static %}
 {% block content %}
-<section class="band t-home hero"><div class="wrap band-in">
-  <div class="head">
+<section class="hero wrap">
+  <img class="kid" src="{% static 'robolab/ill/fata.svg' %}" alt="" width="480" height="480">
+  <div>
     <h1>Cursuri prietenoase de programare pentru copii</h1>
-    <p>Lecții live, interactive, care dezvoltă gândirea logică și creativitatea copiilor de 7-14 ani. În București, Ploiești și online.</p>
-    <a class="btn btn-pink" href="{% url 'demo' %}">Programează o lecție demo</a>
+    <p>Lecții live pentru copii de 7-14 ani, în București, Ploiești și online.</p>
+    <a class="btn btn-main" href="{% url 'demo' %}">Programează o lecție demo</a>
   </div>
-  <img class="ill" src="{% static 'robolab/ill/home.svg' %}" alt="">
-</div></section>
+  <img class="kid" src="{% static 'robolab/ill/baiat.svg' %}" alt="" width="480" height="480">
+  <img class="dd d1" src="{% static 'robolab/ill/d-racheta.svg' %}" alt=""><img class="dd d2" src="{% static 'robolab/ill/d-planeta.svg' %}" alt=""><img class="dd d3" src="{% static 'robolab/ill/d-roata.svg' %}" alt=""><img class="dd d4" src="{% static 'robolab/ill/d-cod.svg' %}" alt="">
+</section>
 
-<section class="wrap sec path">
+<section class="wrap"><div class="panel path">
   <div>
     <h2>De la piese de Lego la cod adevărat</h2>
     <p>Alege vârsta copilului și vezi cum arată același program, în ritmul lui.</p>
-    <img src="{% static 'robolab/ill/bike.svg' %}" alt="" width="920" height="490">
+    <img src="{% static 'robolab/ill/robot.svg' %}" alt="" width="480" height="480" loading="lazy">
   </div>
     <div class="program">
       <fieldset class="blk blk-sun">
@@ -37,38 +39,33 @@
 }</code></pre>
         <p class="note"><strong>Același program, scris în Java.</strong> Linii de cod adevărat, în jocuri pe care le știe deja.</p>
         {% endif %}
-        {% if c %}<a class="blk blk-white go" href="{{ c.get_absolute_url }}">Vezi cursul: {{ c.title }}</a>
+        {% if c %}<a class="blk blk-white go" href="{{ c.get_absolute_url }}">Vezi cursul: {{ c.name }}</a>
         {% else %}<a class="blk blk-white go" href="{% url 'demo' %}">Cere o recomandare la lecția demo</a>{% endif %}
       </div>
       {% endfor %}
     </div>
-  </section>
-
+</div></section>
 
 <section class="wrap sec">
-  <h2>Cursurile noastre</h2>
-  <div class="course-list">{% for c in courses %}{% include 'robolab/_course_row.html' %}{% empty %}<p>Pregătim grupele noi. <a href="{% url 'contact' %}">Scrie-ne</a> și te anunțăm.</p>{% endfor %}</div>
+  <h2 class="mid">Cursurile noastre</h2>
+  <div class="cards">{% for c in courses %}{% include 'robolab/_course_row.html' %}{% empty %}<p>Pregătim grupele noi. <a href="{% url 'contact' %}">Scrie-ne</a> și te anunțăm.</p>{% endfor %}</div>
 </section>
 
-<div class="wrap logos"><img src="{% static 'robolab/img/logo-scratch.png' %}" alt="Scratch" width="152" height="48"><img src="{% static 'robolab/img/logo-minecraft.png' %}" alt="Minecraft" width="200" height="37"><img src="{% static 'robolab/img/logo-python.png' %}" alt="Python" width="190" height="46"><img src="{% static 'robolab/img/logo-javascript.png' %}" alt="JavaScript" width="49" height="55"><img src="{% static 'robolab/img/logo-roblox.png' %}" alt="Roblox" width="190" height="33"></div>
-
-<section class="sec grey">
-  <div class="wrap facts">
-    <h2>Un an de curs, pe scurt</h2>
-    <dl>
-      <div><dt>Lecții</dt><dd>32, în 4 module de câte 8</dd></div>
-      <div><dt>Ritm</dt><dd>o lecție pe săptămână</dd></div>
-      <div><dt>Grupă</dt><dd>8 copii</dd></div>
-      <div><dt>Preț</dt><dd>350 lei pe lună, <a href="{% url 'price' %}">același la orice curs</a></dd></div>
-    </dl>
-  </div>
+<section class="wrap">
+  <h2 class="mid">Un an de curs, pe scurt</h2>
+  <dl class="nums">
+    <div><dt>lecții live, câte una pe săptămână</dt><dd>32</dd></div>
+    <div><dt>copii în grupă</dt><dd>8</dd></div>
+    <div><dt>lei pe lună, <a href="{% url 'price' %}">la orice curs</a></dt><dd>350</dd></div>
+  </dl>
 </section>
 
-<section class="wrap sec founders">
-  <h2>Făcut de doi părinți</h2>
+<section class="wrap sec duo">
+  <img src="{% static 'robolab/ill/familie.svg' %}" alt="" width="480" height="480" loading="lazy">
   <div>
-    <p>Suntem Cristi și Anca. Am construit Robolab din dorința de a schimba relația pe care copiii o au cu tehnologia, fără a-i diminua importanța în viitorul lor.</p>
-    <p><a href="{% url 'about' %}">Citește povestea noastră</a></p>
+    <h2>Făcut de doi părinți</h2>
+    <p>Suntem Cristi și Anca. Am construit Robolab ca să schimbăm relația pe care copiii o au cu tehnologia.</p>
+    <p><a class="more" href="{% url 'about' %}">Citește povestea noastră</a></p>
   </div>
 </section>
 {% endblock %}

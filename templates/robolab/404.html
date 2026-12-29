@@ -1,10 +1,10 @@
 {% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Pagina nu există | Robolab{% endblock %}
 {% block content %}
-<section class="band t-{{ theme }}"><div class="wrap band-in">
-<div class="head"><h1>Pagina aceasta nu mai există</h1>
+<section class="wrap intro">
+<div><h1>Pagina aceasta nu mai există</h1>
 <p>Poate cursul s-a mutat. Le găsești pe toate într-un singur loc.</p>
-<p><a class="btn btn-pink" href="{% url 'courses' %}">Vezi cursurile</a></p></div>
-<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
-</div></section>
+<p><a class="btn btn-main" href="{% url 'courses' %}">Vezi cursurile</a></p></div>
+<img src="{% static 'robolab/ill/'|add:picture|add:'.svg' %}" alt="" width="480" height="480">
+</section>
 {% endblock %}

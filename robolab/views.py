@@ -20,6 +20,7 @@ LEGACY_SLUGS = {
 
 def active_courses():
     return Course.objects.filter(is_active=True).select_related('category').prefetch_related(
+        'highlights',
         Prefetch('editions', Edition.objects.filter(is_active=True).prefetch_related(
             'ages', 'locations', 'requirements', 'sessions')))
 
@@ -45,7 +46,6 @@ def home(request):
         for age in course.age_groups:
             by_age.setdefault(age.code, course)
     return page(request, 'home', {
-        'theme': 'home',
         'courses': courses,
         'stages': [(code, by_age.get(code)) for code in ('7-10', '10-12', '12-14')],
     })
@@ -61,7 +61,7 @@ def courses(request, category=None):
     if selected:
         items = [c for c in items if selected in c.age_groups]
     return page(request, 'courses', {
-        'theme': category.theme if category else 'cursuri', 'courses': items, 'ages': ages, 'selected': selected, 'category': category})
+        'picture': category.picture if category else 'baiat', 'courses': items, 'ages': ages, 'selected': selected, 'category': category})
 
 
 def course(request, slug):
@@ -74,7 +74,7 @@ def course(request, slug):
         return redirect('course', target, permanent=True) if target else redirect('courses')
     item = get_object_or_404(active_courses(), slug=slug)
     upcoming = item.next_course if item.next_course and item.next_course.is_active else None
-    return page(request, 'course', {'theme': item.theme, 'course': item, 'next_course': upcoming})
+    return page(request, 'course', {'picture': item.picture, 'course': item, 'next_course': upcoming})
 
 
 def handle_form(request, form, template, context=None):
@@ -90,7 +90,7 @@ def handle_form(request, form, template, context=None):
 
 def demo(request):
     initial = {'course': Course.objects.filter(is_active=True, slug=request.GET.get('curs', '')).first()}
-    return handle_form(request, DemoForm(request.POST or None, initial=initial), 'demo', {'theme': 'start'})
+    return handle_form(request, DemoForm(request.POST or None, initial=initial), 'demo', {'picture': 'robot'})
 
 
 def enroll(request, slug):
@@ -98,7 +98,7 @@ def enroll(request, slug):
         target = LEGACY_SLUGS[slug]
         return redirect('enroll', target, permanent=True) if target else redirect('courses')
     item = get_object_or_404(active_courses(), slug=slug)
-    return handle_form(request, EnrollForm(request.POST or None, course=item), 'enroll', {'theme': item.theme, 'course': item})
+    return handle_form(request, EnrollForm(request.POST or None, course=item), 'enroll', {'picture': item.picture, 'course': item})
 
 
 def enroll_legacy(request, slug):
@@ -106,24 +106,24 @@ def enroll_legacy(request, slug):
 
 
 def contact(request):
-    return handle_form(request, ContactForm(request.POST or None), 'contact', {'theme': 'coding'})
+    return handle_form(request, ContactForm(request.POST or None), 'contact', {'picture': 'robot'})
 
 
 def thanks(request):
     kind = request.session.pop('robolab_lead_kind', '')
-    return page(request, 'thanks', {'theme': 'java', 'lead_kind': kind})
+    return page(request, 'thanks', {'picture': 'baiat', 'lead_kind': kind})
 
 
 def price(request):
-    return page(request, 'price', {'theme': 'coding'})
+    return page(request, 'price', {'picture': 'creion'})
 
 
 def about(request):
-    return page(request, 'about', {'theme': 'despre'})
+    return page(request, 'about', {'picture': 'familie'})
 
 
 def locations(request):
-    return page(request, 'locations', {'theme': 'bike', 'locations': Location.objects.filter(is_active=True)})
+    return page(request, 'locations', {'picture': 'harta', 'locations': Location.objects.filter(is_active=True)})
 
 
 def robots(request):
@@ -146,4 +146,4 @@ def sitemap(request):
 
 
 def not_found(request, exception=None):
-    return page(request, '404', {'theme': 'cursuri'}, status=404)
+    return page(request, '404', {'picture': 'robot'}, status=404)

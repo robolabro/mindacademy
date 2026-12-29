@@ -56,6 +56,22 @@ class RobolabTests(TestCase):
         self.assertEqual(self.get('/cursuri/minecraft-modding-java').status_code, 404)
         self.assertNotContains(self.get('/'), 'Game Dev')
 
+    def test_course_page_is_short(self):
+        page = self.get('/cursuri/primii-pasi-programare').content.decode()
+        short, full = page.split('<details class="full">')
+        self.assertIn('<h1>Primii pași în programare</h1>', short)
+        self.assertIn('Creează jocuri simple', short)
+        self.assertNotIn('Obiectivul principal', short)
+        self.assertIn('Obiectivul principal', full)
+
+    def test_every_picture_and_icon_has_a_file(self):
+        from django.contrib.staticfiles import finders
+
+        from .models import Icon, Picture
+        for name in [*Picture.values, *(f'i-{i}' for i in Icon.values), 'familie', 'harta']:
+            with self.subTest(name):
+                self.assertTrue(finders.find(f'robolab/ill/{name}.svg'))
+
     def test_age_filter(self):
         response = self.get('/cursuri/?age_in=12-14')
         self.assertEqual([c.slug for c in response.context['courses']], ['minecraft-modding-java'])

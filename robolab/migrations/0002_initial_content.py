@@ -29,7 +29,7 @@ PRIMII_PASI = {
         "Să creeze artă digitală\n"
         "Să folosească în siguranță fișiere și documente în cloud"
     ),
-    'theme': 'start', 'prerequisites': 'Nu sunt', 'image': 'robolab/img/thumbs-03.jpg', 'order': 1,
+    'short_title': 'Primii pași în programare', 'picture': 'fata', 'prerequisites': 'Nu sunt', 'order': 1,
 }
 MINECRAFT = {
     'title': 'Programare Minecraft Modding în Java',
@@ -46,7 +46,22 @@ MINECRAFT = {
         "Să folosească sintaxa Java pentru a scrie metode, condiționale și bucle\n"
         "Să creeze propriile mod-uri în Minecraft Java"
     ),
-    'theme': 'java', 'image': 'robolab/img/minecraft_java_thumbs.png', 'order': 2,
+    'short_title': 'Minecraft Modding în Java', 'picture': 'cuburi', 'order': 2,
+}
+
+# Pe scurt, din aceeași descriere.
+HIGHLIGHTS = {
+    'primii-pasi-programare': (
+        ('blocuri', 'Scrie cod cu blocuri', 'Bucle, condiții și variabile, cu comenzi vizuale'),
+        ('joc', 'Creează jocuri simple', 'În ScratchJR și Scratch'),
+        ('arta', 'Face artă digitală', 'Dar și documente, prezentări și tabele'),
+        ('scut', 'Navighează în siguranță', 'Pe internet și în cloud'),
+    ),
+    'minecraft-modding-java': (
+        ('cub', 'Creează mod-uri proprii', 'În Minecraft Java Edition, la fiecare lecție'),
+        ('trepte', 'Trece de la blocuri la text', 'Cu un editor special pentru începători'),
+        ('cod', 'Scrie cod în Java', 'Metode, condiționale și bucle'),
+    ),
 }
 
 
@@ -56,14 +71,14 @@ def load(apps, schema_editor):
 
     ages = {lo: model('AgeGroup').create(min_age=lo, max_age=hi) for lo, hi in ((7, 10), (10, 12), (12, 14))}
     cats = {slug: model('Category').create(
-        name=name, slug=slug, order=i, theme=theme, description=description)
-        for i, (name, slug, theme, description) in enumerate([
-            ('Game Dev', 'game-dev', 'gamedev',
+        name=name, slug=slug, order=i, picture=picture, description=description)
+        for i, (name, slug, picture, description) in enumerate([
+            ('Game Dev', 'game-dev', 'cuburi',
              'Copiii își codează propriile jocuri video și colaborează pentru a crea lumi noi.'),
-            ('Coding', 'coding', 'coding',
+            ('Coding', 'coding', 'fata',
              'Copiii parcurg traseul de la programarea prin blocuri vizuale la programarea text.'),
-            ('Makeri', 'makeri', 'cursuri', ''),
-            ('Creator', 'creator', 'creator',
+            ('Makeri', 'makeri', 'robot', ''),
+            ('Creator', 'creator', 'creion',
              'Copiii produc conținut video, design 3D sau muzică digitală.'),
         ])}
     buc = model('Location').create(name='București', address='Str. Mitropolit Varlaam 127, Sector 1', order=1)
@@ -71,7 +86,8 @@ def load(apps, schema_editor):
     onl = model('Location').create(name='Online', kind='online', order=3)
     reqs = {n: model('TechRequirement').create(name=n, icon=icon) for n, icon in (
         ('Laptop sau PC', 'laptop'), ('Tabletă', ''), ('Cameră web', 'webcam'), ('Internet', 'wifi'),
-        ('Microfon', 'casti'), ('Acces la browser', ''), ('Descărcare software', ''))}
+        ('Microfon', 'casti'), ('Acces la browser', ''), ('Descărcare software', ''),
+        ('Licență Minecraft Java Edition', 'cub'))}
 
     # Aceleași intervale demo ca pe site-ul vechi.
     for place, slots in ((buc, ((4, 18, 0), (6, 10, 0), (7, 11, 30))),
@@ -83,6 +99,10 @@ def load(apps, schema_editor):
     minecraft = model('Course').create(slug='minecraft-modding-java', category=cats['game-dev'], **MINECRAFT)
     primii = model('Course').create(slug='primii-pasi-programare', category=cats['coding'], **PRIMII_PASI)
 
+    for course in (primii, minecraft):
+        for order, (icon, title, text) in enumerate(HIGHLIGHTS[course.slug]):
+            model('Highlight').create(course=course, icon=icon, title=title, text=text, order=order)
+
     edition = model('Edition').create(course=primii, level='initiere', seats=8)
     edition.ages.add(ages[7])
     edition.locations.add(onl, buc)
@@ -91,7 +111,7 @@ def load(apps, schema_editor):
     edition = model('Edition').create(course=minecraft, level='intermediari', seats=8)
     edition.ages.add(ages[12])
     edition.locations.add(onl)
-    edition.requirements.add(reqs['Laptop sau PC'], reqs['Internet'])
+    edition.requirements.add(reqs['Laptop sau PC'], reqs['Internet'], reqs['Licență Minecraft Java Edition'])
 
 
 class Migration(migrations.Migration):

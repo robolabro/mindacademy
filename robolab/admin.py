@@ -1,7 +1,8 @@
 from django.contrib import admin, messages
 
 from . import mail
-from .models import (AgeGroup, Category, Course, DemoSlot, Edition, Lead, Location, Session, TechRequirement)
+from .models import (
+    AgeGroup, Category, Course, DemoSlot, Edition, Highlight, Lead, Location, Session, TechRequirement)
 
 
 class EditionInline(admin.StackedInline):
@@ -9,6 +10,11 @@ class EditionInline(admin.StackedInline):
     extra = 0
     show_change_link = True
     filter_horizontal = ['ages', 'locations', 'requirements']
+
+
+class HighlightInline(admin.TabularInline):
+    model = Highlight
+    extra = 1
 
 
 class SessionInline(admin.TabularInline):
@@ -22,7 +28,7 @@ class CourseAdmin(admin.ModelAdmin):
     list_editable = ['is_active', 'order']
     list_filter = ['is_active', 'activity', 'category']
     prepopulated_fields = {'slug': ['title']}
-    inlines = [EditionInline]
+    inlines = [HighlightInline, EditionInline]
 
 
 @admin.register(Edition)

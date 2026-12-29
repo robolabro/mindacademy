@@ -1,10 +1,9 @@
-{% load static %}<article class="course">
-  <div class="pic">{% if c.image %}<img src="{% if '://' in c.image %}{{ c.image }}{% else %}{% static c.image %}{% endif %}" alt="" width="320" height="330" loading="lazy">{% endif %}
-  {% if c.level %}<span class="ribbon">{{ c.level }}</span>{% endif %}</div>
+{% load static %}<article class="card">
+  <img src="{% static 'robolab/ill/'|add:c.picture|add:'.svg' %}" alt="" width="480" height="480" loading="lazy">
   <div>
-    <h3><a href="{{ c.get_absolute_url }}">{{ c.title }}</a></h3>
+    <p class="tags">{% for a in c.age_groups %}<span>{{ a }}</span>{% endfor %}{% if c.level %}<span>{{ c.level }}</span>{% endif %}</p>
+    <h3><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></h3>
     <p>{{ c.short_description }}</p>
-    <dl><div><dt>Vârstă</dt><dd>{% for a in c.age_groups %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
-    {% if c.category %}<div><dt>Categorie</dt><dd>{{ c.category }}</dd></div>{% endif %}</dl>
+    <span class="more" aria-hidden="true">Vezi cursul</span>
   </div>
 </article>

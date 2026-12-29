@@ -2,42 +2,47 @@
 {% block title %}{{ course.title }} | Robolab{% endblock %}
 {% block description %}{{ course.short_description }}{% endblock %}
 {% block content %}
-<section class="band t-{{ theme }}"><div class="wrap band-in">
-<div class="head">
-  <h1>{{ course.title }}</h1>
-  <p>{{ course.short_description }}</p>
-  <p class="actions"><a class="btn btn-pink" href="{% url 'demo' %}?curs={{ course.slug }}">Programează o lecție demo</a> <a class="btn btn-line" href="{% url 'enroll' course.slug %}">Înscrie-te la curs</a></p>
-</div>
-<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
-</div></section>
-<div class="wrap sec two">
-  <div class="prose"><h2>Despre curs</h2>{{ course.description|linebreaks }}</div>
-  {% if course.outcome_list %}<div class="prose"><h2>La final, copilul va putea</h2>
-  <ul class="outcomes">{% for o in course.outcome_list %}<li>{{ o }}</li>{% endfor %}</ul></div>{% endif %}
-</div>
-{% if course.requirements %}<section class="grey sec tools"><div class="wrap">
-  <h2>De ce ai nevoie</h2>
-  <ul>{% for r in course.requirements %}<li>{% if r.icon %}<img src="{% static 'robolab/ill/i-'|add:r.icon|add:'.svg' %}" alt="" width="96" height="96">{% endif %}{{ r }}</li>{% endfor %}</ul>
-</div></section>{% endif %}
-<section class="wrap sec">
-  <h2>Pentru cine este</h2>
-  {% for e in course.active_editions %}
-  <div class="tiles">
-    <p class="tile sea"><span>Vârstă</span><b>{% for a in e.ages.all %}{{ a.code }}{% if not forloop.last %}, {% endif %}{% endfor %}</b> ani</p>
-    {% if e.level %}<p class="tile violet"><span>Nivel</span><strong>{{ e.get_level_display }}</strong></p>{% endif %}
-    <p class="tile stone"><span>Copii în grupă</span><b>{{ e.seats }}</b></p>
-    {% if course.prerequisites %}<p class="tile outline"><span>Cunoștințe necesare</span><strong>{{ course.prerequisites }}</strong></p>{% endif %}
+<section class="wrap intro">
+  <div>
+    <h1>{{ course.name }}</h1>
+    <p>{{ course.short_description }}.</p>
+    <p class="actions"><a class="btn btn-main" href="{% url 'demo' %}?curs={{ course.slug }}">Programează o lecție demo</a>
+    <a class="more" href="{% url 'enroll' course.slug %}">Înscrie-te direct</a></p>
   </div>
-  <dl class="sheet">
-    <div><dt>Unde</dt><dd>{% for l in e.locations.all %}{{ l }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
-    {% if e.sessions.all %}<div><dt>Când</dt><dd>{{ e.sessions.all|join:", " }}</dd></div>{% endif %}
-    <div><dt>Limba</dt><dd>{{ course.get_language_display }}</dd></div>
+  <img src="{% static 'robolab/ill/'|add:course.picture|add:'.svg' %}" alt="" width="480" height="480">
+</section>
+
+{% for e in course.active_editions %}<section class="wrap edition"><dl class="panel stats">
+  <div><dt>Vârstă</dt><dd>{% for a in e.ages.all %}{{ a }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>
+  {% if e.level %}<div><dt>Nivel</dt><dd>{{ e.get_level_display }}</dd></div>{% endif %}
+  <div><dt>Grupă</dt><dd>{{ e.seats }} copii</dd></div>
+  <div><dt>Preț</dt><dd>350 lei <small>pe lună</small></dd></div>
+</dl></section>{% endfor %}
+
+{% if course.highlights.all %}<section class="wrap sec">
+  <h2 class="mid">Ce va ști copilul</h2>
+  <ul class="skills">{% for h in course.highlights.all %}<li><img src="{% static 'robolab/ill/i-'|add:h.icon|add:'.svg' %}" alt="" width="64" height="64"><h3>{{ h.title }}</h3>{% if h.text %}<p>{{ h.text }}</p>{% endif %}</li>{% endfor %}</ul>
+</section>{% endif %}
+
+<section class="wrap info">
+  {% if course.requirements %}<div><h2>De ce ai nevoie</h2>
+  <ul class="needs">{% for r in course.requirements %}<li>{% if r.icon %}<img src="{% static 'robolab/ill/i-'|add:r.icon|add:'.svg' %}" alt="" width="40" height="40">{% endif %}{{ r }}</li>{% endfor %}</ul></div>{% endif %}
+  <div><h2>Unde și cum</h2>
+  {% for e in course.active_editions %}<dl class="sheet">
+    <div><dt>Locație</dt><dd>{% for l in e.locations.all %}{{ l }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</dd></div>
+    {% if e.sessions.all %}<div><dt>Program</dt><dd>{{ e.sessions.all|join:", " }}</dd></div>{% endif %}
+    <div><dt>Limbă</dt><dd>{{ course.get_language_display }}</dd></div>
+    {% if course.prerequisites %}<div><dt>Cunoștințe necesare</dt><dd>{{ course.prerequisites }}</dd></div>{% endif %}
     {% if e.example_list %}<div><dt>Proiecte</dt><dd>{% for u in e.example_list %}<a href="{{ u }}" rel="noopener">Exemplul {{ forloop.counter }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
-    <div><dt>Preț</dt><dd>350 lei pe lună</dd></div>
-  </dl>
-  {% endfor %}
-  {% if next_course %}<a class="next t-{{ next_course.theme }}" href="{{ next_course.get_absolute_url }}">
-    <span>Următorul curs recomandat<strong>{{ next_course.title }}</strong></span>
-    <img src="{% static 'robolab/ill/'|add:next_course.theme|add:'.svg' %}" alt="" loading="lazy"></a>{% endif %}
+  </dl>{% endfor %}</div>
+</section>
+
+<section class="wrap sec">
+  <details class="full"><summary>Descrierea completă a cursului</summary>
+    <div class="two"><div>{{ course.description|linebreaks }}</div>
+    {% if course.outcome_list %}<div><h3>La final, copilul va putea</h3>
+    <ul class="outcomes">{% for o in course.outcome_list %}<li>{{ o }}</li>{% endfor %}</ul></div>{% endif %}</div>
+  </details>
+  {% if next_course %}<div class="after"><h2>Ce urmează după</h2>{% include 'robolab/_course_row.html' with c=next_course %}</div>{% endif %}
 </section>
 {% endblock %}

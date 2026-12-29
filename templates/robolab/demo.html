@@ -1,11 +1,11 @@
 {% extends 'robolab/base.html' %}{% load static %}
 {% block title %}Programează o lecție demo | Robolab{% endblock %}
 {% block content %}
-<section class="band t-{{ theme }}"><div class="wrap band-in">
-<div class="head"><h1>Programează o lecție demo</h1>
+<section class="wrap intro">
+<div><h1>Programează o lecție demo</h1>
 <p>Completează formularul și te contactăm pentru programare. Alegi București, Ploiești sau online.</p></div>
-<img class="ill" src="{% static 'robolab/ill/'|add:theme|add:'.svg' %}" alt="">
-</div></section>
+<img src="{% static 'robolab/ill/'|add:picture|add:'.svg' %}" alt="" width="480" height="480">
+</section>
 <div class="wrap sec">{% include 'robolab/_form.html' with submit='Trimite cererea' %}</div>
 {% endblock %}
 {% block cta %}{% endblock %}
