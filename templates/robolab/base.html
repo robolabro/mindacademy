@@ -1,0 +1,75 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Robolab: cursuri de programare pentru copii de 7-14 ani{% endblock %}</title>
+  <meta name="description" content="{% block description %}Cursuri prietenoase de programare pentru copii între 7 și 14 ani, în București, Ploiești și online.{% endblock %}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:title" content="Robolab">
+  <meta property="og:image" content="https://www.robolab.ro{% static 'robolab/img/logo.png' %}">
+  <meta name="theme-color" content="#f6f4fe">
+  <link rel="icon" href="{% static 'robolab/img/favicon.ico' %}">
+  <link rel="preload" href="{% static 'robolab/sora-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'robolab/fraunces-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=3">
+</head>
+<body{% if tracking %} data-gtm="{{ gtm_id }}" data-pixel="{{ pixel_id }}"{% endif %}{% if lead_kind %} data-lead="{{ lead_kind }}"{% endif %}>
+<a class="skip" href="#continut">Sari la conținut</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a href="{% url 'home' %}" class="logo"><img src="{% static 'robolab/img/logo.png' %}" alt="Robolab, prima pagină" width="64" height="64"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="meniu">Meniu</button>
+    <nav id="meniu" aria-label="Meniu principal">
+      <details class="drop"><summary>Cursuri</summary>
+        <div><a href="{% url 'courses' %}">Toate cursurile</a>
+        {% for c in categories %}<a href="{% url 'course' c.slug %}">{{ c.name }}</a>{% endfor %}</div>
+      </details>
+      <a href="{% url 'price' %}">Preț</a>
+      <a href="{% url 'locations' %}">Locații</a>
+      <a href="{% url 'about' %}">Despre noi</a>
+      <a href="{% url 'contact' %}">Contact</a>
+      <a class="btn btn-main" href="{% url 'demo' %}">Lecție demo</a>
+    </nav>
+  </div>
+</header>
+<main id="continut">{% block content %}{% endblock %}
+{% block cta %}<section class="wrap"><div class="cta">
+  <div><h2>Începeți cu o lecție demo</h2>
+  <p>Copilul încearcă, tu vezi dacă i se potrivește.</p>
+  <a class="btn btn-main" href="{% url 'demo' %}">Programează lecția demo</a></div>
+  <img src="{% if picture == 'baiat' %}{% static 'robolab/ill/fata.svg' %}{% else %}{% static 'robolab/ill/baiat.svg' %}{% endif %}" alt="" width="480" height="480" loading="lazy">
+</div></section>{% endblock %}</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="foot-lead">Cursuri prietenoase de programare, care îi ajută pe copii să aibă o relație constructivă cu tehnologia.</p>
+      <p><a href="tel:{{ phone_href }}">{{ phone }}</a><br><a href="mailto:{{ email }}">{{ email }}</a></p>
+    </div>
+    <nav aria-label="Cursuri">
+      <h2>Cursuri</h2>
+      <a href="{% url 'courses' %}">Toate cursurile</a>
+      {% for c in categories %}<a href="{% url 'course' c.slug %}">{{ c.name }}</a>{% endfor %}
+      <a href="{% url 'demo' %}">Lecție demo</a>
+    </nav>
+    <nav aria-label="Rețele sociale">
+      <h2>Ne găsești și pe</h2>
+      <a href="https://www.facebook.com/robolab.ro">Facebook</a>
+      <a href="https://www.instagram.com/robolab.ro/">Instagram</a>
+      <a href="https://www.youtube.com/channel/UCubtdyH_WJ5xkJPo_uQe9nA">YouTube</a>
+      <a href="https://www.linkedin.com/company/robolab-romania/">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap foot-end">© {% now "Y" %} Robolab{% if tracking %} · <button type="button" class="link" id="cookie-reset">Setări cookie-uri</button>{% endif %}</div>
+</footer>
+{% if tracking %}
+<div class="cookies" id="cookies" role="region" aria-label="Cookie-uri" hidden>
+  <p>Folosim cookie-uri Google și Meta ca să vedem ce reclame aduc înscrieri. Site-ul merge la fel și fără ele.</p>
+  <div><button type="button" class="btn btn-line" data-consent="no">Refuz</button><button type="button" class="btn btn-line" data-consent="yes">Accept</button></div>
+</div>
+{% endif %}
+<script src="{% static 'robolab/robolab.js' %}?v=3" defer></script>
+</body>
+</html>

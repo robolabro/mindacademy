@@ -1,0 +1,15 @@
+{% autoescape off %}{{ lead.get_kind_display }}
+
+Părinte: {{ lead.parent_first_name }} {{ lead.parent_last_name }}
+Telefon: {{ lead.phone }}
+Email: {{ lead.email }}
+{% if lead.child_first_name %}Copil: {{ lead.child_first_name }}, {{ lead.child_age }} ani
+Curs: {{ lead.course|default:"nu știe încă, cere o recomandare" }}
+Locație: {{ lead.location }}
+Zi și oră: {{ lead.schedule|default:"de stabilit" }}
+{% endif %}{% if lead.address %}Adresă: {{ lead.address }}, {{ lead.city }}, {{ lead.county }}
+{% endif %}{% if lead.message %}
+Mesaj:
+{{ lead.message }}
+{% endif %}
+Acord marketing: {{ lead.marketing_agreement|yesno:"da,nu" }}{% endautoescape %}

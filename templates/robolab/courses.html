@@ -1,0 +1,21 @@
+{% extends 'robolab/base.html' %}{% load static %}
+{% block title %}{% if category %}{{ category.name }}: cursuri pentru copii{% else %}Cursuri de programare pentru copii{% endif %} | Robolab{% endblock %}
+{% block content %}
+<section class="wrap intro">
+<div>
+  <h1>{% if category %}{{ category.name }}{% else %}Alege cursul potrivit pentru copilul tău{% endif %}</h1>
+  <p>{% if category.description %}{{ category.description }}{% else %}Fiecare copil este un creator. Dezvoltăm abilitățile treptat, de la blocuri vizuale la programare text.{% endif %}</p>
+</div>
+<img src="{% static 'robolab/ill/'|add:picture|add:'.svg' %}" alt="" width="480" height="480">
+</section>
+<section class="wrap sec tight">
+  <nav class="tabs" aria-label="Filtrează după vârstă">
+    <a href="{{ request.path }}"{% if not selected %} aria-current="true"{% endif %}>Toate vârstele</a>
+    {% for a in ages %}<a href="?age_in={{ a.code }}"{% if a == selected %} aria-current="true"{% endif %}>{{ a }}</a>{% endfor %}
+  </nav>
+  <div class="cards">
+    {% for c in courses %}{% include 'robolab/_course_row.html' %}
+    {% empty %}<p>Acum nu avem o grupă deschisă pentru {% if selected %}{{ selected }}{% else %}această categorie{% endif %}. <a href="{% url 'demo' %}">Programează o lecție demo</a> și îți recomandăm ce i se potrivește.</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}

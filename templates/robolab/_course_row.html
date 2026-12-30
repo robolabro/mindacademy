@@ -1,0 +1,9 @@
+{% load static %}<article class="card">
+  <img src="{% static 'robolab/ill/'|add:c.picture|add:'.svg' %}" alt="" width="480" height="480" loading="lazy">
+  <div>
+    <p class="tags">{% for a in c.age_groups %}<span>{{ a }}</span>{% endfor %}{% if c.level %}<span>{{ c.level }}</span>{% endif %}</p>
+    <h3><a href="{{ c.get_absolute_url }}">{{ c.name }}</a></h3>
+    <p>{{ c.short_description }}</p>
+    <span class="more" aria-hidden="true">Vezi cursul</span>
+  </div>
+</article>

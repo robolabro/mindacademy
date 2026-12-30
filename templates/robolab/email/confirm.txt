@@ -1,0 +1,17 @@
+{% autoescape off %}Bună, {{ lead.parent_first_name }},
+
+{% if lead.kind == 'demo' %}Am primit cererea pentru o lecție demo{% if lead.course %} la cursul „{{ lead.course }}”{% endif %}.
+{% if lead.course.demo_email_text %}
+{{ lead.course.demo_email_text }}
+{% endif %}{% if booking_url %}
+Alege aici ziua și ora care ți se potrivesc: {{ booking_url }}
+{% else %}
+Te contactăm în curând ca să stabilim ziua și ora.
+{% endif %}{% elif lead.kind == 'inscriere' %}Am primit înscrierea la cursul „{{ lead.course }}”.
+
+Revenim cu factura și calendarul lecțiilor.
+{% else %}Am primit mesajul tău și îți răspundem în curând.
+{% endif %}
+Echipa Robolab
+0731 499 400
+www.robolab.ro{% endautoescape %}
