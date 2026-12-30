@@ -15,6 +15,7 @@ urlpatterns = [
     path('despre-noi', views.about, name='about'),
     path('locatii/', views.locations, name='locations'),
     path('contact/', views.contact, name='contact'),
+    path('confidentialitate/', views.privacy, name='privacy'),
     path('multumim/', views.thanks, name='thanks'),
     path('contacts/contact', RedirectView.as_view(pattern_name='contact', permanent=True)),
     # Blogul nu are încă articole; temporar, nu 301.

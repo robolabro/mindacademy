@@ -1,6 +1,7 @@
 import json
 from unittest import mock
 
+from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 
 from . import mail
@@ -115,6 +116,17 @@ class RobolabTests(TestCase):
         response = self.post('/lectie-demo/', {**DEMO, 'phone': '0712', 'location': other.pk, 'slot': slot.pk})
         self.assertEqual(response.status_code, 422)
         self.assertEqual(set(response.context['form'].errors), {'phone', 'slot'})
+
+    def test_contact_message_is_listed_in_admin(self):
+        self.post('/contact/', {**{k: v for k, v in DEMO.items() if k.startswith('parent') or k in ('email', 'phone')},
+                                'message': 'Aveți locuri?'})
+        self.assertEqual((Lead.objects.get().kind, Lead.objects.get().message), ('contact', 'Aveți locuri?'))
+        self.client.force_login(get_user_model().objects.create_superuser('sef', 'sef@example.com', 'x'))
+        self.assertContains(self.get('/admin/robolab/lead/', 'localhost'), 'Mesaj de contact</td>')
+
+    def test_forms_link_to_privacy_policy(self):
+        for path in ('/lectie-demo/', '/contact/', '/cursuri/primii-pasi-programare/inscriere'):
+            self.assertContains(self.get(path), 'href="/confidentialitate/"', count=3)
 
     def test_honeypot(self):
         self.post('/contact/', {**DEMO, 'message': 'x', 'website': 'spam'})

@@ -122,6 +122,10 @@ def about(request):
     return page(request, 'about', {'picture': 'familie'})
 
 
+def privacy(request):
+    return page(request, 'privacy')
+
+
 def locations(request):
     return page(request, 'locations', {'picture': 'harta', 'locations': Location.objects.filter(is_active=True)})
 
@@ -135,7 +139,7 @@ def robots(request):
 
 
 def sitemap(request):
-    paths = [reverse(n) for n in ('home', 'courses', 'price', 'about', 'locations', 'demo', 'contact')]
+    paths = [reverse(n) for n in ('home', 'courses', 'price', 'about', 'locations', 'demo', 'contact', 'privacy')]
     paths += [reverse('course', args=[c.slug]) for c in Category.objects.filter(courses__is_active=True).distinct()]
     paths += [c.get_absolute_url() for c in Course.objects.filter(is_active=True)]
     urls = ''.join(f'<url><loc>https://{settings.ROBOLAB_CANONICAL_HOST}{p}</loc></url>' for p in paths)
