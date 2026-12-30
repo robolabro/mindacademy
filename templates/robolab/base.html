@@ -10,11 +10,12 @@
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:title" content="Robolab">
   <meta property="og:image" content="https://www.robolab.ro{% static 'robolab/img/logo.png' %}">
+  <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#f6f4fe">
   <link rel="icon" href="{% static 'robolab/img/favicon.ico' %}">
   <link rel="preload" href="{% static 'robolab/sora-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'robolab/fraunces-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=4">
 </head>
 <body{% if tracking %} data-gtm="{{ gtm_id }}" data-pixel="{{ pixel_id }}"{% endif %}{% if lead_kind %} data-lead="{{ lead_kind }}"{% endif %}>
 <a class="skip" href="#continut">Sari la conținut</a>
