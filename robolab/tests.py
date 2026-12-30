@@ -1,3 +1,4 @@
+import json
 from unittest import mock
 
 from django.test import TestCase, override_settings
@@ -10,7 +11,7 @@ DEMO = {'child_first_name': 'Mara', 'child_age': 8, 'parent_first_name': 'Ion', 
         'email': 'ion@example.com', 'phone': '+40 712 345 678'}
 
 
-@override_settings(ROBOLAB_SENDGRID_API_KEY='')
+@override_settings(ROBOLAB_RESEND_API_KEY='')
 class RobolabTests(TestCase):
     def get(self, path, host=HOST):
         return self.client.get(path, headers={'host': host})
@@ -95,6 +96,18 @@ class RobolabTests(TestCase):
             mail.deliver(lead)
             self.assertEqual(send.call_count, 2)
         self.assertEqual((lead.notify_status, lead.confirm_status, lead.mail_error), ('sent', 'sent', ''))
+
+    @override_settings(ROBOLAB_RESEND_API_KEY='cheie', ROBOLAB_FROM_EMAIL='robo@robolab.ro')
+    def test_resend_request(self):
+        with mock.patch('robolab.mail.urllib.request.urlopen') as urlopen:
+            mail.send('ion@example.com', 'Subiect', 'Text', 'robo@robolab.ro')
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, 'https://api.resend.com/emails')
+        self.assertEqual(request.get_header('Authorization'), 'Bearer cheie')
+        self.assertNotIn('Python-urllib', request.get_header('User-agent'))
+        self.assertEqual(json.loads(request.data), {
+            'from': 'Robolab <robo@robolab.ro>', 'to': ['ion@example.com'],
+            'subject': 'Subiect', 'text': 'Text', 'reply_to': 'robo@robolab.ro'})
 
     def test_demo_validation(self):
         slot = DemoSlot.objects.first()

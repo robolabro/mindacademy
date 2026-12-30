@@ -12,8 +12,9 @@ Test local: `python manage.py runserver`, apoi http://robolab.localhost:8000
    al bazei. Conține date despre copii, deci nu se pune în repo.
 2. **Merge** în `main`. Deploy-ul adaugă doar tabele noi `robolab_*` și conținutul
    inițial; tabelele mindacademy nu se modifică.
-3. **Variabile Railway**: `ROBOLAB_SENDGRID_API_KEY` (cheie nouă) și, opțional,
-   `ROBOLAB_BOOKING_URL` (Calendly). În SendGrid, `robo@robolab.ro` sau domeniul trebuie verificat.
+3. **Variabile Railway**: `ROBOLAB_RESEND_API_KEY` (cheie nouă) și, opțional,
+   `ROBOLAB_BOOKING_URL` (Calendly). În Resend, domeniul `robolab.ro` trebuie verificat:
+   se adaugă în Cloudflare doar înregistrările noi cerute, fără a schimba MX/SPF existente.
    Fără cheie, cererile se salvează, dar emailurile apar ca „Eșuat”.
 4. **Previzualizare**: adaugă `nou.robolab.ro` ca domeniu custom în Railway și
    înregistrările cerute (CNAME, TXT) în Cloudflare. Nu e indexat de Google și nu trimite date de tracking.

@@ -1,5 +1,5 @@
 """
-Emailurile robolab.ro, trimise prin API-ul HTTP SendGrid (nu SMTP, pe care
+Emailurile robolab.ro, trimise prin API-ul HTTP Resend (nu SMTP, pe care
 Railway îl poate bloca în funcție de plan).
 
 Cererea e deja salvată în baza de date când ajungem aici, iar rezultatul fiecărui
@@ -16,7 +16,7 @@ from django.template.loader import render_to_string
 from .models import Lead
 
 logger = logging.getLogger(__name__)
-SENDGRID_URL = 'https://api.sendgrid.com/v3/mail/send'
+RESEND_URL = 'https://api.resend.com/emails'
 
 
 class MailError(Exception):
@@ -24,27 +24,29 @@ class MailError(Exception):
 
 
 def send(to, subject, body, reply_to=None):
-    if not settings.ROBOLAB_SENDGRID_API_KEY:
-        raise MailError('ROBOLAB_SENDGRID_API_KEY nu este setată')
+    if not settings.ROBOLAB_RESEND_API_KEY:
+        raise MailError('ROBOLAB_RESEND_API_KEY nu este setată')
     payload = {
-        'personalizations': [{'to': [{'email': to}]}],
-        'from': {'email': settings.ROBOLAB_FROM_EMAIL, 'name': 'Robolab'},
+        'from': f'Robolab <{settings.ROBOLAB_FROM_EMAIL}>',
+        'to': [to],
         'subject': subject,
-        'content': [{'type': 'text/plain', 'value': body}],
+        'text': body,
     }
     if reply_to:
-        payload['reply_to'] = {'email': reply_to}
+        payload['reply_to'] = reply_to
     request = urllib.request.Request(
-        SENDGRID_URL, data=json.dumps(payload).encode(),
-        headers={'Authorization': f'Bearer {settings.ROBOLAB_SENDGRID_API_KEY}',
-                 'Content-Type': 'application/json'})
+        RESEND_URL, data=json.dumps(payload).encode(),
+        headers={'Authorization': f'Bearer {settings.ROBOLAB_RESEND_API_KEY}',
+                 'Content-Type': 'application/json',
+                 # Fără un User-Agent propriu, Resend respinge cererile Python cu 403.
+                 'User-Agent': 'robolab-site/1.0'})
     try:
         with urllib.request.urlopen(request, timeout=8):
             pass
     except urllib.error.HTTPError as exc:
-        raise MailError(f'SendGrid a răspuns {exc.code}') from exc
+        raise MailError(f'Resend a răspuns {exc.code}') from exc
     except OSError as exc:
-        raise MailError(f'SendGrid nu răspunde: {exc}') from exc
+        raise MailError(f'Resend nu răspunde: {exc}') from exc
 
 
 def deliver(lead):
