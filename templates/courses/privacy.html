@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Politica de confidențialitate - MindAcademy{% endblock %}
+
+{% block extra_css %}
+<style>
+    .legal { max-width: 900px; margin: 0 auto; background: white; padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--border-radius); box-shadow: var(--shadow); border: 2px solid var(--aged-paper); line-height: 1.8; }
+    .legal h2 { color: var(--vermillion); margin: 2rem 0 1rem; }
+    .legal p, .legal ul { margin-bottom: 1rem; }
+    .legal ul { padding-left: 1.5rem; }
+    .legal li { margin-bottom: 0.5rem; }
+    .legal a { color: var(--vermillion); }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="page-header">
+        <div class="container">
+            <h1>Politica de confidențialitate</h1>
+            <p>Ce date folosim, de ce și ce drepturi ai</p>
+        </div>
+    </div>
+
+    <section style="padding: 5rem 0; background: var(--washi-cream);">
+        <div class="container">
+            <div class="legal">
+                <p><strong>Ultima actualizare:</strong> 30 decembrie 2026</p>
+                <p>Folosim datele ca să îți răspundem și să organizăm cursurile. Nu le vindem și nu le folosim pentru reclame.</p>
+
+                <h2>1. Cine răspunde de date</h2>
+                <p>Site-ul mindacademy.ro este administrat de <strong>Platforma Recreativo SRL</strong>, CUI 36462590, nr. de înregistrare J2016003458238, cu sediul în Str. Florilor nr. 5, bl. B5, et. 3, ap. 301, 077175 Ștefăneștii de Jos, Ilfov, România. Pentru orice întrebare despre date, scrie la <a href="mailto:train@mindacademy.ro">train@mindacademy.ro</a> sau sună la <a href="tel:+40751746746">0751 746 746</a>.</p>
+
+                <h2>2. Ce date folosim</h2>
+                <ul>
+                    <li><strong>La lecția demo:</strong> numele, emailul și telefonul părintelui, vârsta copilului, cursul și locația alese.</li>
+                    <li><strong>La contact:</strong> numele, emailul, telefonul și mesajul.</li>
+                    <li><strong>În contul elevului:</strong> numele, datele de contact ale părintelui și, dacă ni le-ai dat, data nașterii, sexul, școala și clasa. Tot aici păstrăm grupa, prezența, temele, rezultatele la exerciții și observațiile profesorului.</li>
+                </ul>
+                <p>Formularele sunt pentru părinți sau tutori. Contul elevului este creat de noi, după înscriere. Te rugăm să nu scrii în mesaj date sensibile despre copil, de exemplu despre sănătate.</p>
+
+                <h2>3. De ce le folosim</h2>
+                <ul>
+                    <li><strong>Lecție demo, înscriere și cursuri:</strong> ca să te contactăm, să ținem lecțiile și să urmărim progresul copilului (art. 6 alin. 1 lit. b din GDPR).</li>
+                    <li><strong>Mesaje de contact:</strong> ca să îți răspundem, pe baza interesului nostru legitim (lit. f).</li>
+                    <li><strong>Facturi:</strong> pentru că ne obligă legea (lit. c).</li>
+                </ul>
+                <p>Fără nume, email și telefon nu te putem contacta.</p>
+
+                <h2>4. Cât timp le păstrăm</h2>
+                <ul>
+                    <li>Cererile care nu ajung la înscriere: cel mult 24 de luni, pentru că mulți părinți ne scriu înainte ca cel mic să aibă vârsta potrivită.</li>
+                    <li>Datele elevilor: pe durata cursurilor și cel mult 24 de luni după ultima lecție.</li>
+                    <li>Datele din facturi: cât cere legea contabilă.</li>
+                </ul>
+
+                <h2>5. Cine le mai vede</h2>
+                <p>Din echipă au acces doar cei care au nevoie de ele, inclusiv profesorii. Lucrăm și cu firmele de mai jos:</p>
+                <ul>
+                    <li>Keez, pentru contabilitate și facturi;</li>
+                    <li>Airtable, pentru evidența elevilor, a grupelor și a prezenței;</li>
+                    <li>Railway, pentru găzduirea site-ului;</li>
+                    <li>Cloudflare, pentru domeniu și protecția site-ului;</li>
+                    <li>furnizorul căsuței noastre de email.</li>
+                </ul>
+                <p>Unele dintre ele sunt firme din Statele Unite, deci datele pot fi prelucrate și în afara Uniunii Europene, cu garanțiile cerute de GDPR.</p>
+
+                <h2>6. Cookie-uri</h2>
+                <p>Folosim doar cookie-uri necesare: <code>csrftoken</code>, care protejează formularele, și <code>sessionid</code>, care te ține autentificat. Nu folosim cookie-uri de statistică sau de reclame, de aceea nu îți cerem un acord.</p>
+
+                <h2>7. Drepturile tale</h2>
+                <p>Ne poți cere acces la date, corectarea sau ștergerea lor, restricționarea folosirii, o copie pe care să o duci în altă parte, și te poți opune folosirii lor. Le poți cere și pentru copilul tău. Scrie la <a href="mailto:train@mindacademy.ro">train@mindacademy.ro</a> și îți răspundem în cel mult o lună.</p>
+                <p>Nu luăm decizii automate pe baza datelor. Dacă nu ești mulțumit de răspuns, poți depune o plângere la <a href="https://www.dataprotection.ro">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a>.</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}
