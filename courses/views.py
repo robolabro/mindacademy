@@ -91,3 +91,7 @@ def locations(request):
 
 def terms(request):
     return render(request, 'courses/terms.html')
+
+
+def privacy(request):
+    return render(request, 'courses/privacy.html')

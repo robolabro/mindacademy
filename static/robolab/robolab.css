@@ -136,6 +136,7 @@ fieldset input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .hp{position:absolute;left:-999rem}
 
 main{flex:1 0 auto}
+.prose{max-width:46rem}.prose h1{margin-bottom:1.4rem}.prose h2{font-size:1.5rem;margin:2.6rem 0 .8rem}.prose ul{padding-left:1.2rem;margin:0 0 1rem}.prose li{margin-bottom:.5rem}.prose code{overflow-wrap:anywhere}
 footer{background:var(--deep);color:#d8d0f3}
 footer a,.link{color:#fff}footer a:hover{color:var(--sun)}
 .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem;padding-block:4rem 2.5rem}

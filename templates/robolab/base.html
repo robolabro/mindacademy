@@ -15,7 +15,7 @@
   <link rel="icon" href="{% static 'robolab/img/favicon.ico' %}">
   <link rel="preload" href="{% static 'robolab/sora-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'robolab/fraunces-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=4">
+  <link rel="stylesheet" href="{% static 'robolab/robolab.css' %}?v=5">
 </head>
 <body{% if tracking %} data-gtm="{{ gtm_id }}" data-pixel="{{ pixel_id }}"{% endif %}{% if lead_kind %} data-lead="{{ lead_kind }}"{% endif %}>
 <a class="skip" href="#continut">Sari la conținut</a>
@@ -63,11 +63,11 @@
       <a href="https://www.linkedin.com/company/robolab-romania/">LinkedIn</a>
     </nav>
   </div>
-  <div class="wrap foot-end">© {% now "Y" %} Robolab{% if tracking %} · <button type="button" class="link" id="cookie-reset">Setări cookie-uri</button>{% endif %}</div>
+  <div class="wrap foot-end">© {% now "Y" %} Robolab · <a href="{% url 'privacy' %}">Politica de confidențialitate</a>{% if tracking %} · <button type="button" class="link" id="cookie-reset">Setări cookie-uri</button>{% endif %}</div>
 </footer>
 {% if tracking %}
 <div class="cookies" id="cookies" role="region" aria-label="Cookie-uri" hidden>
-  <p>Folosim cookie-uri Google și Meta ca să vedem ce reclame aduc înscrieri. Site-ul merge la fel și fără ele.</p>
+  <p>Folosim cookie-uri Google și Meta ca să vedem ce reclame aduc înscrieri. Site-ul merge la fel și fără ele. <a href="{% url 'privacy' %}">Detalii</a></p>
   <div><button type="button" class="btn btn-line" data-consent="no">Refuz</button><button type="button" class="btn btn-line" data-consent="yes">Accept</button></div>
 </div>
 {% endif %}

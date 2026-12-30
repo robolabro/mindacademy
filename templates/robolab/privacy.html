@@ -1,0 +1,63 @@
+{% extends 'robolab/base.html' %}
+{% block title %}Politica de confidențialitate | Robolab{% endblock %}
+{% block description %}Ce date cerem în formularele Robolab, de ce, cât le păstrăm și ce drepturi ai.{% endblock %}
+{% block content %}
+<article class="wrap sec prose">
+<h1>Politica de confidențialitate</h1>
+<p>Folosim datele tale ca să îți răspundem și să organizăm cursurile. Nu le vindem. Mai jos vezi ce cerem, de ce și cum poți cere ștergerea lor.</p>
+<p class="small">Ultima actualizare: 30 decembrie 2026</p>
+
+<h2>Cine răspunde de date</h2>
+<p>Site-ul robolab.ro este administrat de <b>Platforma Recreativo SRL</b>, CUI 36462590, nr. de înregistrare J2016003458238, cu sediul în Str. Florilor nr. 5, bl. B5, et. 3, ap. 301, 077175 Ștefăneștii de Jos, Ilfov, România. Pentru orice întrebare despre date, scrie la <a href="mailto:{{ email }}">{{ email }}</a> sau sună la <a href="tel:{{ phone_href }}">{{ phone }}</a>.</p>
+
+<h2>Ce date cerem</h2>
+<ul>
+<li><b>La orice formular:</b> numele, emailul și telefonul părintelui, plus mesajul, dacă scrii unul.</li>
+<li><b>La lecția demo și la înscriere:</b> prenumele și vârsta copilului, cursul, locația și intervalul alese.</li>
+<li><b>Doar la înscriere:</b> adresa, pentru factură.</li>
+</ul>
+<p>Formularele sunt pentru părinți sau tutori. Te rugăm să nu scrii în mesaj date sensibile despre copil, de exemplu despre sănătate.</p>
+
+<h2>De ce le folosim</h2>
+<ul>
+<li><b>Lecție demo și înscriere:</b> ca să te contactăm, să programăm lecțiile și să încheiem contractul (art. 6 alin. 1 lit. b din GDPR).</li>
+<li><b>Mesaje de contact:</b> ca să îți răspundem, pe baza interesului nostru legitim (lit. f).</li>
+<li><b>Facturi:</b> pentru că ne obligă legea (lit. c).</li>
+<li><b>Noutăți despre cursuri:</b> doar dacă ai bifat acordul (lit. a). Îl poți retrage oricând, printr-un email.</li>
+<li><b>Cookie-uri Google și Meta:</b> doar dacă le accepți (lit. a).</li>
+</ul>
+<p>Fără nume, email și telefon nu te putem contacta. Acordul pentru noutăți și cel pentru cookie-uri sunt opționale și nu influențează înscrierea.</p>
+
+<h2>Cât timp le păstrăm</h2>
+<ul>
+<li>Cererile care nu ajung la înscriere: cel mult 24 de luni, pentru că mulți părinți ne scriu înainte ca cel mic să aibă vârsta potrivită.</li>
+<li>Datele cursanților: pe durata cursului, iar cele din facturi cât cere legea contabilă.</li>
+<li>Datele pentru noutăți: până îți retragi acordul.</li>
+</ul>
+
+<h2>Cine le mai vede</h2>
+<p>Din echipă au acces doar cei care au nevoie de ele, inclusiv profesorii. Lucrăm și cu firmele de mai jos:</p>
+<ul>
+<li>Keez, pentru contabilitate și facturi;</li>
+<li>Airtable, pentru evidența cererilor și a cursanților;</li>
+<li>Railway, pentru găzduirea site-ului;</li>
+<li>Cloudflare, pentru domeniu și protecția site-ului;</li>
+<li>Resend, pentru trimiterea emailurilor;</li>
+<li>Apple iCloud, pentru căsuța noastră de email;</li>
+<li>Google și Meta, doar dacă accepți cookie-urile.</li>
+</ul>
+<p>Unele dintre ele sunt firme din Statele Unite, deci datele pot fi prelucrate și în afara Uniunii Europene, cu garanțiile cerute de GDPR.</p>
+
+<h2>Cookie-uri</h2>
+<ul>
+<li><b>Necesare:</b> <code>csrftoken</code>, care protejează formularele, <code>sessionid</code>, care confirmă trimiterea unei cereri, și alegerea ta despre cookie-uri, ținută în browser.</li>
+<li><b>Google și Meta:</b> ne arată ce reclame aduc înscrieri. Pornesc numai după ce apeși „Accept”.</li>
+</ul>
+<p>Te poți răzgândi oricând din „Setări cookie-uri”, în subsolul paginii.</p>
+
+<h2>Drepturile tale</h2>
+<p>Ne poți cere acces la date, corectarea sau ștergerea lor, restricționarea folosirii, o copie pe care să o duci în altă parte, și te poți opune folosirii lor. Scrie la <a href="mailto:{{ email }}">{{ email }}</a> și îți răspundem în cel mult o lună.</p>
+<p>Nu luăm decizii automate pe baza datelor tale. Dacă nu ești mulțumit de răspuns, poți depune o plângere la <a href="https://www.dataprotection.ro">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a>.</p>
+</article>
+{% endblock %}
+{% block cta %}{% endblock %}
